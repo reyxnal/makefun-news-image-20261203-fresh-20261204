@@ -23,7 +23,7 @@ ORANGE = (230, 126, 34)
 GOLD = (212, 160, 32)
 GREEN = (46, 125, 50)
 PURPLE = (104, 73, 151)
-MUTED = (92, 100, 112)
+MUTED = (52, 60, 72)
 LIGHT_BLUE = (205, 226, 242)
 LIGHT_RED = (250, 220, 220)
 LIGHT_GREEN = (218, 238, 218)
@@ -330,7 +330,7 @@ def build():
 
     panel(c, 16, 452, 326, 208, "INDIA - PARLIAMENT", PURPLE)
     draw_parliament(c, 236, 488)
-    c.text(32, 490, "850 SEATS", 4, INK)
+    c.text(32, 490, "850 CAP", 4, INK)
     c.wrapped(32, 532, 170, "RAJYA SABHA 177-65.", 2, INK, 5, 2)
     c.wrapped(32, 572, 294, "CAP 550 TO 850; +50% SEATS. WOMEN'S RESERVATION. NEEDS RATIFICATION + ASSENT.", 2, MUTED, 5, 4)
 
@@ -339,11 +339,12 @@ def build():
     c.text(370, 490, "BRENT -2.5%", 3, INK)
     c.wrapped(370, 566, 294, "BRENT $92.94, -$2.39. WTI $84.36, -3%. US STOCK BUILD + RECORD OUTPUT BEAT GULF WORRIES.", 2, MUTED, 5, 5)
 
-    panel(c, 692, 452, 316, 208, "GAZA - UN/OCHA", TEAL)
+    panel(c, 692, 452, 316, 208, "GAZA/SUDAN - UN/REUTERS", TEAL)
     draw_tents(c, 852, 488)
     c.text(708, 490, "TENTS", 3, INK)
     c.text(708, 516, "FLOODED", 3, TEAL)
-    c.wrapped(708, 572, 284, "RAIN FLOODED TENTS. OCHA: 1.4M IN TENTS/SHELTERS. UN: 2,800+ DAMAGED/FLOODED.", 2, MUTED, 5, 4)
+    c.wrapped(708, 556, 284, "RAIN FLOODED TENTS. OCHA 1.4M SHELTERED. UN 2,800+ DAMAGED.", 2, MUTED, 5, 3)
+    c.wrapped(708, 616, 284, "SUDAN: FOOD-PRICE SHOCK; FAMINE RISK.", 2, INK, 5, 2)
 
     panel(c, 16, 664, 326, 158, "KIM - REUTERS/KCNA", TEAL)
     draw_train(c, 214, 696)
@@ -352,34 +353,35 @@ def build():
     c.wrapped(32, 766, 294, "LEFT TIANJIN THU AFTER XI TALKS. KCNA: NEW STAGE. RETURN WAS FRI.", 2, MUTED, 4, 3)
 
     panel(c, 354, 664, 326, 158, "EUROPE - REUTERS", GREEN)
-    c.text(370, 696, "SPAIN + UK", 3, INK)
-    c.wrapped(370, 728, 294, "SPAIN: PP+VOX MET, 134+52 OF 350. UK: RANSOM PAY BAN FOR HOSPITALS, COUNCILS, SCHOOLS, CRITICAL INFRA.", 2, MUTED, 4, 5)
+    c.text(370, 696, "SPAIN UK FR", 3, INK)
+    c.wrapped(370, 728, 294, "SPAIN: PP+VOX MET, 134+52. UK: RANSOM PAY BAN. FR LE PEN: DEBT RISK, NO UKRAINE BILLIONS.", 2, MUTED, 4, 5)
 
     panel(c, 692, 664, 316, 158, "AMERICAS - REUTERS", GOLD)
-    c.text(708, 696, "JOBS + GDP", 3, INK)
-    c.wrapped(708, 728, 284, "US CLAIMS 181,000, LOWEST SINCE 1969. BRAZIL GDP -0.4%. MEXICO: RUSSIA TALKS; >80 UNCONFIRMED.", 2, MUTED, 4, 5)
+    c.text(708, 696, "US LAW + JOBS", 3, INK)
+    c.wrapped(708, 728, 284, "US CLAIMS 181,000 LOWEST SINCE 1969. TRUMP SIGNS PERMIT LAW. BRAZIL -0.4%. MEXICO TALKS; >80 UNCONFIRMED.", 2, MUTED, 4, 5)
 
-    panel(c, 16, 834, 360, 174, "MAP PINS - 3 DEC", BLUE)
-    draw_map(c, 28, 868, 336, 126)
+    panel(c, 16, 828, 360, 180, "MAP PINS - 3 DEC", BLUE)
+    draw_map(c, 28, 862, 336, 126)
 
-    panel(c, 388, 834, 360, 174, "ALSO ON 3 DEC", INK)
+    panel(c, 388, 828, 360, 180, "ALSO ON 3 DEC", INK)
     lines = [
-        "ISM SERVICES 55.8 SURVEY",
+        "ISM NOV SERVICES 55.8",
         "BMW BRAZIL R$1.6BN BY 2029",
         "ANTHROPIC LAB: INDIA 2027",
-        "ISRAEL-INDIA FTA SUNDAY",
+        "ISRAEL-INDIA FTA TALKS SUN",
         "KOREA: KIM SENTENCE UPHELD",
         "GERMANY CALLS RUSSIAN ENVOY",
-        "N STAR: NO VIEW ON BID",
-        "FR PMI 47.7; UK PMI 53.3",
-        "HUANG TESTIFIES; BHP SMELTS",
+        "NORTHERN STAR: NO BID VIEW",
+        "FR/UK NOV PMI 47.7/53.3",
+        "HUANG; BHP SMELTING PUSH",
+        "UBS: 3,302 BILLIONAIRES",
     ]
-    yy = 868
+    yy = 856
     for line in lines:
         c.text(402, yy, line, 2, INK)
         yy += 15
 
-    panel(c, 760, 834, 248, 174, "DATE CHECK", RED)
+    panel(c, 760, 828, 248, 180, "DATE CHECK", RED)
     checks = [
         "NOT 3 DEC EVENTS:",
         "EMBASSY HIT 2 DEC",
@@ -389,7 +391,7 @@ def build():
         "NEPAL 1 DEC",
         "REPORTED LATER ONLY",
     ]
-    yy = 868
+    yy = 862
     for line in checks:
         c.text(772, yy, line, 2, INK)
         yy += 18
