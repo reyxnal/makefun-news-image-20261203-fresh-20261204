@@ -280,11 +280,19 @@ def draw_map(c, x, y, w, h):
     c.polygon([(x+176,y+70),(x+220,y+72),(x+232,y+108),(x+196,y+132),(x+168,y+104)], (151, 196, 132))
     c.polygon([(x+230,y+30),(x+310,y+24),(x+336,y+54),(x+292,y+78),(x+244,y+66)], (151, 196, 132))
     c.polygon([(x+282,y+104),(x+326,y+100),(x+340,y+124),(x+296,y+136),(x+276,y+120)], (151, 196, 132))
-    pins = [(x+64,y+48,"US"), (x+96,y+112,"BR"), (x+170,y+40,"EU"), (x+224,y+40,"KY"), (x+216,y+66,"GZ"), (x+268,y+62,"IN"), (x+306,y+48,"CN")]
-    for px, py, label in pins:
+    pins = [
+        (x+64, y+48, "US", 9, -5),
+        (x+96, y+112, "BR", 9, -5),
+        (x+170, y+40, "EU", 9, -5),
+        (x+224, y+40, "KYIV", -26, -15),
+        (x+216, y+66, "GAZA", -32, -5),
+        (x+268, y+62, "INDIA", -30, 10),
+        (x+306, y+48, "CHINA", -38, -10),
+    ]
+    for px, py, label, dx, dy in pins:
         c.circle(px, py, 7, RED)
         c.circle(px, py, 7, INK, False, 2)
-        c.text(px + 9, py - 5, label, 1, INK)
+        c.text(px + dx, py + dy, label, 1, INK)
 
 
 def build():
@@ -349,7 +357,7 @@ def build():
 
     panel(c, 692, 664, 316, 158, "AMERICAS - REUTERS", GOLD)
     c.text(708, 696, "JOBS + GDP", 3, INK)
-    c.wrapped(708, 728, 284, "US CLAIMS 181,000: LOWEST SINCE MAY 1969. BRAZIL Q3 GDP -0.4%. MEXICO FIGURE UNCONFIRMED.", 2, MUTED, 4, 5)
+    c.wrapped(708, 728, 284, "US CLAIMS 181,000, LOWEST SINCE 1969. BRAZIL GDP -0.4%. MEXICO: RUSSIA TALKS; >80 UNCONFIRMED.", 2, MUTED, 4, 5)
 
     panel(c, 16, 834, 360, 174, "MAP PINS - 3 DEC", BLUE)
     draw_map(c, 28, 868, 336, 126)
@@ -363,11 +371,13 @@ def build():
         "KOREA: KIM SENTENCE UPHELD",
         "GERMANY CALLS RUSSIAN ENVOY",
         "N STAR: NO VIEW ON BID",
+        "FR PMI 47.7; UK PMI 53.3",
+        "HUANG TESTIFIES; BHP SMELTS",
     ]
     yy = 868
     for line in lines:
         c.text(402, yy, line, 2, INK)
-        yy += 18
+        yy += 15
 
     panel(c, 760, 834, 248, 174, "DATE CHECK", RED)
     checks = [
